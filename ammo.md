@@ -1,5 +1,3 @@
-## Description
-
 `ammo` is the main module which manages, mainly there to manage the current world. The table itself and `ammo.path` are defined in `init.lua`, while the rest of its functionality is defined in `core/init.lua`. Take note that `core/init.lua` will define the `ammo` table if it isn't already defined.
 
 ## Properties
