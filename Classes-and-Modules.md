@@ -1,6 +1,6 @@
 ## Modules
 
-* [hello][[ammo]] - The main module.
+* [hello[ammo]] - The main module.
 * [`input`][input] - A module to handle keyboard and mouse input.
 * [`camera`][camera] - The camera module.
 
