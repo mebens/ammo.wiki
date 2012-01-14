@@ -8,7 +8,7 @@
 The package path specifying where Ammo is located, relative to your game's path. This is used internally to load the other files in the library.
 
 **world**  
-The current game world, which must be an instance of [`World`][World] or `nil`. `ammo` will process this world, calling its callbacks when needed.
+The current game world, which must be an instance of `[[World]]` or `nil`. `ammo` will process this world, calling its callbacks when needed.
 
 ## Methods
 
