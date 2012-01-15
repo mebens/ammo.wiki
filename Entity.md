@@ -7,10 +7,10 @@ Usually, you'll want to create a subclass for each distinct type of entity you'l
 ## Properties
 
 **absX**  
-This entity's X position, plus, if a parent exists, the parent's absolute X position. Note that this involves one function call per entity in the parent/child chain. Therefore a chain like grandparent->parent->child will involve three function calls.
+This entity's X position, plus, if a parent exists, the parent's absolute X position. Note that this involves one function call per entity in the parent/child chain. Therefore a chain like grandparent->parent->child will involve three function calls. Also note that you can't set this.
 
 **absY**  
-This entity's Y position, plus, if a parent exists, the parent's absolute Y position. Note that this involves one function call per entity in the parent/child chain. Therefore a chain like grandparent->parent->child will involve three function calls.
+This entity's Y position, plus, if a parent exists, the parent's absolute Y position. Note that this involves one function call per entity in the parent/child chain. Therefore a chain like grandparent->parent->child will involve three function calls. Also note that you can't set this.
 
 **active**  
 A boolean dictating whether or not this entity should have its `update` callback called by the world.
@@ -50,4 +50,77 @@ A shortcut to `Entity.pos.y`.
 
 ## Methods
 
+**initialize(t)**  
+Initialises the entity. When overriding this in your subclasses, you must call this using `Entity.initialize(self)`.
 
+`t`: A table of properties to set after initialisation. So, `Entity:new{ active = false, bar = 4 }` will return an instance with `active` set to `false`, and `bar` to 4.
+
+**absPosition()**  
+Returns `Entity.absX` and `Entity.absY`.
+
+**add(...)**  
+Adds one or more children to this entity. Note that this also adds the children to this entity's world.
+
+`...`: One or more entities.
+
+**added()**  
+Called by the world right after this entity has been added to its world. This does nothing by default.
+
+**draw()**  
+Called by the world at the time this entity should draw itself. This does nothing by default. An example would be:
+
+``` lua
+function Player:draw()
+  love.graphics.draw(self.image, self.absX, self.absY)
+  love.graphics.draw(self.particles, self.absX, self.absY)
+end
+```
+
+Remember when drawing to use the absolute X and Y positions if this entity might become a child to some other entity.
+
+**getPosition()**  
+Returns `Entity.x` and `Entity.y`.
+
+**getSize()**  
+Returns `Entity.width` and `Entity.height`.
+
+**move(dx, dy)**  
+Adds `dx` and `dy` to this entity's X and Y positions, respectively.
+
+`dx`: The X distance to move by.  
+`dy`: The Y distance to move by.
+
+**remove(...)**  
+Removes one or more children from this entity. Note that it also removes them from this entity's world.
+
+`...`: One or more entities.
+
+**removeAll()**
+Removes all children from this entity.
+
+**removed()**  
+Called right _before_ this entity is removed from its world. This does nothing by default.
+
+**setPosition(x, y)**  
+Sets this entity's x and y position.
+
+`x`: The X position to set. If `nil`, the X position won't be set.  
+`y`: The Y position to set. If `nil`, the Y position won't be set.
+
+**setSize(width, height)**  
+Sets this entity's width and height.
+
+`width`: The width to set. If `nil`, the width won't be set.
+`height`: The height to set. If `nil`, the height won't be set.
+
+**update(dt)**  
+Called by the world at this time this entity should update itself. This does nothing by default. An example would be:
+
+``` lua
+function Player:update(dt)
+  if input.down("left") then self.x = self.x - self.speed * dt end
+  if input.down("right") then self.x = self.x + self.speed * dt end
+end
+```
+
+`dt`: The delta time.
