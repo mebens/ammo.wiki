@@ -4,11 +4,11 @@ You can use worlds to organise entities however you like, but they're most commo
 
 Most often, when you want a new type of world, you'll want to make a subclass of `World`, overriding and adding functionality as needed. You can then create an instance of it and assign it to `[[ammo]].world`.
 
-Finally, take note that entities are not the only thing a world can contain. In reality, it can contain any table, and will attempt to call `update` on it if has its `active` property set to true. The same things goes for `draw` and `visible`. Since many other things might be added to a world, I'll just reference them all as _updatables_.
+Finally, take note that entities are not the only thing a world can contain. In reality, it can contain any table, which can support different functionality of the world as it chooses. For example, to make a table updatable all you need is an `update` method and a `active` property set to `true`. Therefore when I refer to "entities," I'm also referring to all the other possible things you could as well.
 
 ### Layers
 
-Everything in the world is drawn in layers, which have updatables assigned to them. Layers are indexed by numbers, starting at 1, where the lower the number, the higher the updatables in it are drawn. Layers can also have a scale assigned to them; the camera will be applied with its coordinates multiplied by this scale. This allows you to create parallax scrolling, where a scale of 1 is the playing field, scales less than 1 are background layers, and scales greater than 1 are foreground layers.
+Everything in the world is drawn in layers, which have entities assigned to them. Layers are indexed by numbers, starting at 1, where the lower the number, the higher the entities in it are drawn. Layers can also have a scale assigned to them; the camera will be applied with its coordinates multiplied by this scale. This allows you to create parallax scrolling, where a scale of 1 is the playing field, scales less than 1 are background layers, and scales greater than 1 are foreground layers.
 
 You can create layers in a couple of ways, one is to use `World:addLayer` or `World:setupLayers`. You can also just set the `layer` property in an updatable and add it to the world; if the layer doesn't exist, it will be created, but with a default scale of 1.
 
@@ -48,13 +48,13 @@ end)
 A boolean dictating whether or not this world should update.
 
 **all**  
-All the updatables this world is updating. Don't access this more than necessary, as it entails a call to `[[SpecialLinkedList]]:getAll`.
+All the entities this world is updating. Don't access this more than necessary, as it entails a call to `[[SpecialLinkedList]]:getAll`.
 
 **count**  
-The current number of updatables contained within this world.
+The current number of entities contained within this world.
 
 **names**  
-A table which relates names to updatables using keys and values respectively. The setting of `[[Entity]].name` makes an entry in this table and removes the previous entry (if any). You can look an updatable up by its name through this table using code like `world.names.player` or `world.names[currentName]`.
+A table which relates names to entities using keys and values respectively. The setting of `[[Entity]].name` makes an entry in this table and removes the previous entry (if any). You can look an updatable up by its name through this table using code like `world.names.player` or `world.names[currentName]`.
 
 **visible**  
 A boolean dictating whether or not this world should draw.
@@ -67,9 +67,9 @@ Initialises the world. When overriding this in your subclasses, you must call th
 `t`: A table of properties to set after initialisation. So, `World:new{ visible = false, foo = 3 }` will return an instance with `visible` set to `false`, and `foo` to 3.
 
 **add(...)**  
-Marks one or more updatables to be added to the world, if of course they don't currently belong to another world. They will be added at the end of the frame.
+Marks one or more entities to be added to the world, if of course they don't currently belong to another world. They will be added at the end of the frame.
 
-`...`: One or more updatables.
+`...`: One or more entities.
 
 **addDrawFilter(func)**  
 
@@ -78,10 +78,10 @@ Adds the function as a draw filter.
 `func`: A function receiving the updatable.
 
 **addLayer(index, scale)**  
-Creates a new layer in the world. Note that if a layer already exists at this index, this will overwrite it, therefore it's best to call this before any updatables are added.
+Creates a new layer in the world. Note that if a layer already exists at this index, this will overwrite it, therefore it's best to call this before any entities are added.
 
-`index`: The index for this layer.  
-`scale`: The scale for this layer.
+`index`: The index for this layer.
+`scale`: The scale for this layer. It has a default of 1.
 
 **addUpdateFilter(func)**  
 
@@ -90,7 +90,7 @@ Adds the function as an update filter.
 `func`: A function receiving the updatable and (optionally) the delta time.
 
 **classCount(cls)**  
-Returns how many updatables belonging to this class are contained in the world.
+Returns how many entities belonging to this class are contained in the world.
 
 `cls`: The class.
 
@@ -98,17 +98,17 @@ Returns how many updatables belonging to this class are contained in the world.
 The draw callback called by `[[ammo]].draw`. This loops through all the layers calling `draw` on everything visible.
 
 **getIterator()**  
-Returns the iterator for the `[[SpecialLinkedList]]` that contains all this world's updatables.
+Returns the iterator for the `[[SpecialLinkedList]]` that contains all this world's entities.
 
 **remove(...)**  
-Marks one or more updatables for removal from the world, if of course they already belong to this world. They will be removed at the end of the frame.
+Marks one or more entities for removal from the world, if of course they already belong to this world. They will be removed at the end of the frame.
 
-`...`: One or more updatables.
+`...`: One or more entities.
 
 **removeAll(entitiesOnly)**  
-Removes all updatables from the world.
+Removes all entities (and all other updatables of course) from the world.
 
-`entitiesOnly`: If `true`, only the updatables which are instances of `Entity` will be removed.
+`entitiesOnly`: If `true`, only the updatables which are instances of `Entity` will be removed. `false` by default.
 
 **setupLayers(t)**  
 Allows you to add multiple layers in one call via a table. It uses the key as the index, and the value as the scale. An example:
@@ -128,4 +128,4 @@ Called when this world is made the current one. This does nothing by default, bu
 Called when this world is no longer the current one. This does nothing by default, but can be overridden if needed.
 
 **update(dt)**  
-The update callback called by `[[ammo]].update`. It loops through all the updatables, calling `update` on everything active. If you override this, you must call this using `World.update(self, dt)`.
+The update callback called by `[[ammo]].update`. It loops through all the entities, calling `update` on everything active. If you override this, you must call this using `World.update(self, dt)`.
