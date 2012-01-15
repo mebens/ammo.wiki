@@ -53,6 +53,9 @@ All the updatables this world is updating. Don't access this more than necessary
 **count**  
 The current number of updatables contained within this world.
 
+**names**  
+A table which relates names to updatables using keys and values respectively. The setting of `[[Entity]].name` makes an entry in this table and removes the previous entry (if any). You can look an updatable up by its name through this table using code like `world.names.player` or `world.names[currentName]`.
+
 **visible**  
 A boolean dictating whether or not this world should draw.
 
