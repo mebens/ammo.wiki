@@ -36,8 +36,26 @@ Allows you to define an input map using a few different syntax options. The two 
 
 Syntax #1 uses the first parameter as the name, and the rest as keys for the map. Syntax #2 use the first non-keyed value (or, t[1]) as the name, and the `key` table as keys and the `mouse` table as mouse buttons.
 
+In addition to this, syntax #2 gives you two options for defining the key and mouse inputs. One way is two use a table, as shown above, and other is to just specify a string if you only need one key/mouse button. So for example:
+
+``` lua
+input.define{ "shoot", key = " ", mouse = "l" }
+```
+
+`t`: A string for the name if you're using syntax #1, or a table according the syntax above if you're using syntax #2.  
+`...`: One or more strings specifying keys, if you're using syntax #2.
+
 **down(name)**  
+Checks if any of the keys and/or mouse buttons specified in the map are currently down.
+
+`name`: The name of the input map.
 
 **pressed(name)**  
+Checks if any of the keys and/or mouse buttons specified in the map were pressed this frame.
+
+`name`: The name of the input map.
 
 **released(name)**  
+Checks if any of the keys and/or mouse buttons specified in the map were released this frame.
+
+`name`: The name of the input map.
