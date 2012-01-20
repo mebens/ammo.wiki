@@ -85,6 +85,8 @@ Removes (pops) the top colour from the colour stack and sets it as the current c
 **pushColor(...)**  
 Sets the colour to the one specified, and stores (pushes) the current colour to the colour stack.
 
+`...`: Four parameters, or a table, specifying the new colour.
+
 **width**  
 Stores the value from `love.graphics.getWidth` as it was on startup. This currently isn't updated on a change of screen size.
 
