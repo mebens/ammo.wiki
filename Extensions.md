@@ -77,7 +77,7 @@ love.graphics.popColor()
 Since it's a stack, you can store multiply colours at once, though you probably won't need to do this.
 
 **height**  
-Stores the value from `love.graphics.getHeight` as it was on startup. This currently isn't updated on a change of screen size.
+Stores the value from `love.graphics.getHeight`. This is set on initialisation, and updated when `love.graphics.setMode` is successfully called.
 
 **popColor()**  
 Removes (pops) the top colour from the colour stack and sets it as the current colour.
@@ -87,8 +87,11 @@ Sets the colour to the one specified, and stores (pushes) the current colour to 
 
 `...`: Four parameters, or a table, specifying the new colour.
 
+**setMode(width, height, fullscreen, vsync, fsaa)**  
+Overridden to update `love.graphics.width` and `love.graphics.height`. Behaves in the same way as the original method.
+
 **width**  
-Stores the value from `love.graphics.getWidth` as it was on startup. This currently isn't updated on a change of screen size.
+Stores the value from `love.graphics.getWidth`. This is set on initialisation, and updated when `love.graphics.setMode` is successfully called.
 
 ## love.mouse
 
