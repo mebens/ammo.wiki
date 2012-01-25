@@ -2,7 +2,7 @@
 
 ### Long and Short Sounds
 
-When instantiating the `Sound` class, you can tell it whether or not this sound is "long" or "short." All this really determines what new sources are created from. If a sound is long, a source will be created from the sound's file path. If a sound is short, an instance of `[SoundData](http://love2d.org/wiki/SoundData)` will be created from the sound's file path on initialisation and then used to create sources when needed.
+When instantiating the `Sound` class, you can tell it whether or not this sound is "long" or "short." All this really determines what new sources are created from. If a sound is long, a source will be created from the sound's file path. If a sound is short, an instance of [`SoundData`](http://love2d.org/wiki/SoundData) will be created from the sound's file path on initialisation and then used to create sources when needed.
 
 `[SoundData](http://love2d.org/wiki/SoundData)` stores decoded sound data, which isn't cheap to store in memory. However, since it's already decoded, it's faster to create sources from it (at least in theory). This is why it should be used for shorter sounds; short sounds have a lot less data in them, and are usually played a lot more often.
 
