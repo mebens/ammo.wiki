@@ -1,3 +1,5 @@
+**The `input` module is no longer part of the core Ammo library, but will be moved to an add-on.**
+
 The `input` module provides a different and easier way of handling keyboard and mouse input. It stores which keys and mouse buttons have been pressed, released, and are down on this frame, and allows you to map keys and mouse buttons to names.
 
 ### Key and Mouse Tables
