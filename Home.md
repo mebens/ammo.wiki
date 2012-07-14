@@ -4,4 +4,4 @@ In case you're wondering, I derived the name "Ammo" from the latin word "amo", w
 
 ## Work in Progress
 
-Documentation is a work in progress, and not much has been done at present.
+Documentation is still work in progress. The documentation for most of the classes and modules has been completed; you can find it at the [[Classes and Modules]] page.
