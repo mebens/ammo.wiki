@@ -16,7 +16,7 @@ This entity's Y position, plus, if a parent exists, the parent's absolute Y posi
 A boolean dictating whether or not this entity should have its `update` callback called by the world.
 
 **children**  
-A `[[SpecialLinkedList]]` containing all this entity's children. If no children have ever been added to this entity, this will be `nil`. Note that if you want to add or remove a child, you must do it through the `Entity:add` and `Entity:remove` methods.
+A `[[LinkedList]]` containing all this entity's children. If no children have ever been added to this entity, this will be `nil`. Note that if you want to add or remove a child, you must do it through the `Entity:add` and `Entity:remove` methods.
 
 **height**  
 The height of this entity, defaulting to 0. Note that this isn't used for anything internally.

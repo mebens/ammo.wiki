@@ -48,7 +48,7 @@ end)
 A boolean dictating whether or not this world should update.
 
 **all**  
-All the entities this world is updating. Don't access this more than necessary, as it entails a call to `[[SpecialLinkedList]]:getAll`.
+All the entities this world is updating. Don't access this more than necessary, as it entails a call to `[[LinkedList]]:getAll`.
 
 **count**  
 The current number of entities contained within this world.
@@ -98,7 +98,7 @@ Returns how many entities belonging to this class are contained in the world.
 The draw callback called by `[[ammo]].draw`. This loops through all the layers calling `draw` on everything visible.
 
 **getIterator()**  
-Returns the iterator for the `[[SpecialLinkedList]]` that contains all this world's entities.
+Returns the iterator for the `[[LinkedList]]` that contains all this world's entities.
 
 **remove(...)**  
 Marks one or more entities for removal from the world, if of course they already belong to this world. They will be removed at the end of the frame.
