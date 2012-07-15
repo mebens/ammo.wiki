@@ -17,4 +17,4 @@ Documentation is still work in progress. You can, however, find links to most of
 * `[[Entity]]` - The core unit of which games are made.
 * `[[Sound]]` - A class that makes it easier to manage sounds.
 * `[[Vector]]` - A data structure for 2D vectors.
-* `[[LinkedList]]` - A linked list data structure modified a bit for use internally.
+* `[[LinkedList]]` - A linked list data structure. Used internally.
