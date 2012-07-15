@@ -61,10 +61,8 @@ A boolean dictating whether or not this world should draw.
 
 ## Methods
 
-**initialize(t)**  
+**initialize()**  
 Initialises the world. When overriding this in your subclasses, you must call this using `World.initialize(self)`.
-
-`t`: A table of properties to set after initialisation. So, `World:new{ visible = false, foo = 3 }` will return an instance with `visible` set to `false`, and `foo` to 3.
 
 **add(...)**  
 Marks one or more entities to be added to the world, if of course they don't currently belong to another world. They will be added at the end of the frame.

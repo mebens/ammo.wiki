@@ -1,6 +1,6 @@
 Entities are the core building blocks of your game. Every separate object within your game's world that needs to update and/or draw itself, will (or, should) be an entity. So in a simple shooter for example, the player, each enemy, and probably every bullet would be an entity.
 
-If you haven't read the documentation for `[[World]]` already, then you probably should. Nevertheless, here's the basic relationship between entities and worlds. Worlds are containers which hold and process the group of entities which have been added to them. Entities can only be assigned to one world at a time, and this world will call all their callbacks, such as `update` and `draw`, at the right time. For example, the entire chain of the `update` callback would be: `love.run` -> `[[ammo]].update` -> `[[World]]:update` -> `Entity:update`.
+If you haven't read the documentation for `[[World]]` already, then you probably should. Nevertheless, here's the basic relationship between entities and worlds. Worlds are containers which hold and process the group of entities which have been added to them. Entities can only be assigned to one world at a time, and this world will call all their callbacks, such as `update` and `draw`, at the appropriate time. For example, the entire chain for the `update` callback would be: `love.run` -> `[[ammo]].update` -> `[[World]]:update` -> `Entity:update`.
 
 Usually, you'll want to create a subclass for each distinct type of entity you'll need, overriding and adding functionality as needed. So in the previous example, we would have a `Player` class, an `Enemy` class (which may have subclasses for each enemy type), and a `Bullet` class.
 
@@ -50,10 +50,13 @@ A shortcut to `Entity.pos.y`.
 
 ## Methods
 
-**initialize(t)**  
+**initialize(x, y, width, height)**  
 Initialises the entity. When overriding this in your subclasses, you must call this using `Entity.initialize(self)`.
 
-`t`: A table of properties to set after initialisation. So, `Entity:new{ active = false, bar = 4 }` will return an instance with `active` set to `false`, and `bar` to 4.
+`x`: Sets the X position. Defaults to 0.
+`y`: Sets the Y position. Defaults to 0.
+`width`: Sets the width. Defaults to 0.
+`height`: Sets the height. Defaults to 0.
 
 **absPosition()**  
 Returns `Entity.absX` and `Entity.absY`.
