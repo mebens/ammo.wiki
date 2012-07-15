@@ -1,7 +1,6 @@
 ## Modules
 
 * `[[ammo]]` - The main module.
-* `[[input]]` - A module to aid in handling keyboard and mouse input.
 * `[[camera]]` - The camera module.
 
 ## Classes
