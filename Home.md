@@ -4,7 +4,12 @@ In case you're wondering, I derived the name "Ammo" from the latin word "amo", w
 
 ## Work in Progress
 
-Documentation is still work in progress. You can, however, find links to most of the classes and modules below.
+Documentation is still work in progress, though most of it is done. You can find links to what's been done below.
+
+## Other Pages
+
+* [[Extensions]] - Lists the changes made to the APIs of Lua and LÖVE.
+* [[Files]] - Gives information about each file and what it does.
 
 ## Modules
 
