@@ -1,22 +1,13 @@
 Entities are the core building blocks of your game. Every separate object within your game's world that needs to update and/or draw itself, will (or, should) be an entity. So in a simple shooter for example, the player, each enemy, and probably every bullet would be an entity.
 
-If you haven't read the documentation for `[[World]]` already, then you probably should. Nevertheless, here's the basic relationship between entities and worlds. Worlds are containers which hold and process the group of entities which have been added to them. Entities can only be assigned to one world at a time, and this world will call all their callbacks, such as `update` and `draw`, at the appropriate time. For example, the entire chain for the `update` callback would be: `love.run` -> `[[ammo]].update` -> `[[World]]:update` -> `Entity:update`.
+If you haven't read the documentation for `[[World]]` already, then you probably should. Nevertheless, here's the basic relationship between entities and worlds. Worlds are containers which hold and process the group of entities which have been added to them. Entities can only be assigned to one world at a time, and this world will call all their callback functions, such as `update` and `draw`, at the appropriate time. For example, the entire chain for the `update` callback would be: `love.run` -> `love.update` -> `[[ammo]].update` -> `[[World]]:update` -> `Entity:update`.
 
-Usually, you'll want to create a subclass for each distinct type of entity you'll need, overriding and adding functionality as needed. So in the previous example, we would have a `Player` class, an `Enemy` class (which may have subclasses for each enemy type), and a `Bullet` class.
+Usually, you'll want to create a subclass for each distinct type of entity you'll need, overriding and adding functionality as needed. For example, you could have a `Player` class, an `Enemy` class (which may have subclasses for each enemy type), and a `Bullet` class.
 
 ## Properties
 
-**absX**  
-This entity's X position, plus, if a parent exists, the parent's absolute X position. Note that this involves one function call per entity in the parent/child chain. Therefore a chain like grandparent->parent->child will involve three function calls. Also note that you can't set this.
-
-**absY**  
-This entity's Y position, plus, if a parent exists, the parent's absolute Y position. Note that this involves one function call per entity in the parent/child chain. Therefore a chain like grandparent->parent->child will involve three function calls. Also note that you can't set this.
-
 **active**  
 A boolean dictating whether or not this entity should have its `update` callback called by the world.
-
-**children**  
-A `[[LinkedList]]` containing all this entity's children. If no children have ever been added to this entity, this will be `nil`. Note that if you want to add or remove a child, you must do it through the `Entity:add` and `Entity:remove` methods.
 
 **height**  
 The height of this entity, defaulting to 0. Note that this isn't used for anything internally.
@@ -26,9 +17,6 @@ The current layer on which this entity is being drawn. If the layer you set this
 
 **name**  
 The unique name of this entity, which can be indexed in `[[World]].names`.
-
-**parent**  
-The current parent entity. If you set this, this entity will be removed from the current parent (if any) and added to the new one. Setting this to `nil` is shortcut for removing the entity from the current parent.
 
 **pos**  
 A `[[Vector]]` for the position of this entity. Note that this is local to the current parent (if any).
@@ -58,14 +46,6 @@ Initialises the entity. When overriding this in your subclasses, you must call t
 `width`: Sets the width. Defaults to 0.
 `height`: Sets the height. Defaults to 0.
 
-**absPosition()**  
-Returns `Entity.absX` and `Entity.absY`.
-
-**add(...)**  
-Adds one or more children to this entity. Note that this also adds the children to this entity's world.
-
-`...`: One or more entities.
-
 **added()**  
 Called by the world right after this entity has been added to its world. This does nothing by default.
 
@@ -74,12 +54,10 @@ Called by the world at the time this entity should draw itself. This does nothin
 
 ``` lua
 function Player:draw()
-  love.graphics.draw(self.image, self.absX, self.absY)
-  love.graphics.draw(self.particles, self.absX, self.absY)
+  love.graphics.draw(self.image, self.x, self.y)
+  love.graphics.draw(self.particles, self.x, self.y)
 end
 ```
-
-Remember when drawing to use the absolute X and Y positions if this entity might become a child to some other entity.
 
 **getPosition()**  
 Returns `Entity.x` and `Entity.y`.
@@ -92,14 +70,6 @@ Adds `dx` and `dy` to this entity's X and Y positions, respectively.
 
 `dx`: The X distance to move by.  
 `dy`: The Y distance to move by.
-
-**remove(...)**  
-Removes one or more children from this entity. Note that it also removes them from this entity's world.
-
-`...`: One or more entities.
-
-**removeAll()**
-Removes all children from this entity.
 
 **removed()**  
 Called right _before_ this entity is removed from its world. This does nothing by default.
