@@ -11,9 +11,9 @@ The current game world, which must be an instance of `[[World]]` or `nil`. `ammo
 ## Methods
 
 **update(dt)**  
-Handles the changing of the current world, and the calling of its update callback. If the user hasn't already defined it, Ammo will define `love.update` to call this function.
+Handles the changing of the current world, and the calling of its update callback. If the user hasn't already defined it, Ammo will set `love.update` to this function (as in, `love.update = ammo.update`).
 
 `dt`: The delta time.
 
 **draw()**  
-Calls the current world's draw callback. If the user hasn't already defined it, Ammo will define `love.draw` to call this function.
+Calls the current world's draw callback. Much like `ammo.update`, if the user hasn't already defined `love.draw`, Ammo will set it to this function.
