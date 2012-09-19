@@ -2,6 +2,9 @@
 
 ## Properties
 
+**camera**  
+The currently active camera, which should be an instance of `[[Camera]]`. By default this an unaltered instance of `[[Camera]]`.
+
 **path**  
 The package path specifying where Ammo is located, relative to your game's path. This is used internally to load the other files in the library.
 
