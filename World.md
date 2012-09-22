@@ -101,10 +101,8 @@ Marks one or more entities for removal from the world, if of course they already
 
 `...`: One or more entities.
 
-**removeAll(entitiesOnly)**  
-Removes all entities (and all other entities of course) from the world.
-
-`entitiesOnly`: If `true`, only the entities which are instances of `Entity` will be removed. `false` by default.
+**removeAll()**  
+Removes all entities from the world.
 
 **setupLayers(t)**  
 Allows you to add multiple layers in one call via a table. It uses the key as the index, and the value as the scale. An example:
