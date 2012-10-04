@@ -110,7 +110,7 @@ The original `love.mouse.getX`, returning the mouse's X position relative to the
 **getRawY()**  
 The original `love.mouse.getY`, returning the mouse's Y position relative to the screen.
 
-**switchToRaw()**
+**switchToRaw()**  
 Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `raw` functions.
 
 
@@ -125,7 +125,7 @@ Returns the mouse's X position relative to the world. Takes into account the cam
 **getWorldY()**  
 Returns the mouse's Y position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
 
-**switchToWorld()**
+**switchToWorld()**  
 Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `world` functions. This is executed by default.
 
 ### `rotated`
@@ -134,10 +134,10 @@ Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `world` f
 Returns the values of `love.mouse.getRotatedX` and `love.mouse.getRotatedY`.
 
 **getRotatedX()**  
-Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ rotation.
+Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ angle.
 
 **getRotatedY()**  
-Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ rotation.
+Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ angle.
 
-**switchToRotated()**
+**switchToRotated()**  
 Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `rotated` functions.
