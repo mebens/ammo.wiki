@@ -2,11 +2,14 @@
 
 ## Properties
 
-**camera**  
-The currently active camera, which must be an instance of `[[Camera]]`. It is used by the current world when drawing. By default this an unaltered instance of `[[Camera]]`.
+**ext**  
+A table with which extensions can indicate they are loaded. For example, [ammo-physics](https://github.com/BlackBulletIV/ammo-physics) would set `ammo.ext.physics` to `true`.
 
 **path**  
 The package path specifying where Ammo is located, relative to your game's path. This is used internally to load the other files in the library.
+
+**version**  
+Contains a number indicating the version. Hundreds place is the major version, tens the minor, and ones the patch. For example, 136 would be for "1.3.6".
 
 **world**  
 The currently active game world, which must be an instance of `[[World]]` or `nil`. `ammo` will process this world, calling its callbacks when needed.

@@ -14,9 +14,9 @@ Adds and overrides a number of functions in Lua and LÖVE's API. It also defines
 
 You can read more at the [[Extensions]] page.
 
-### core/camera.lua
+### core/Camera.lua
 
-Creates and _returns_ the `[[camera]]` module. `core/camera.lua` doesn't actually define the `camera` table, `core/init.lua` initialises the `camera` variable with the return value from `core/camera.lua`.
+Defines the `[[Camera]]` class.
 
 ### core/LinkedList.lua
 
