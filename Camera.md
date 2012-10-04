@@ -11,7 +11,7 @@ A table containing the minimum and maximum X and Y positions that the camera is 
 A `[[Vector]]` for the camera's position. Coordinates are top-left.
 
 **angle**  
-The angle of the camera (in radians). The camera will rotate around the of the screen.
+The angle of the camera (in radians). The camera will rotate the screen (but not the window).
 
 **world**  
 The world this camera is assigned to (if any).
