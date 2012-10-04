@@ -4,7 +4,7 @@ You can use worlds to organise entities however you like, but they're most commo
 
 Most often, when you want a new type of world, you'll want to make a subclass of `World`, overriding and adding functionality as needed. You can then create an instance of it and assign it to `[[ammo]].world` to make the active world.
 
-Note that entities are not the only thing a world can contain. In reality, it can contain any table, which can support different functionality of the world as it chooses. For example, to make a table updatable all you need is an `update` method and a `active` property set to `true`. A good example of this is the Tween class in [ammo-tweens](https://github.com/BlackBulletIV/ammo-tweens). Therefore, when I refer to "entities," I'm also referring to all the other things you can add to the world.
+Note that entities are not the only thing a world can contain. In reality, it can contain any table, which can support different functionality of the world as it chooses. For example, to make a table updatable all you need is an `update` method and a `active` property set to `true`. A good example of this is the Tween class from [ammo-tweens](https://github.com/BlackBulletIV/ammo-tweens). Therefore, when I refer to "entities," I'm also referring to all the other things you can add to the world.
 
 ### Layers
 
