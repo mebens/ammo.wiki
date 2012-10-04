@@ -2,7 +2,7 @@ Ammo adds and modifies a number of methods and properties in the libraries of bo
 
 ## math
 
-Thanks to [FlashPunk](http://flashpunk.net) for the code (in ActionScript of course) to most of the functions here.
+Thanks to [FlashPunk](http://flashpunk.net) for the mathematics in most of these functions.
 
 **angle(x1, y1, x2, y2)**  
 Returns the angle (in radians) between the two points specified.
@@ -57,7 +57,7 @@ Returns a new table will all the elemnts of `t` copied into it. Note that this d
 
 ## love.graphics
 
-Ammo adds a "colour stack" to `love.graphics`, which is managed through `love.graphics.pushColor` and `love.graphics.popColor`. The colour stacked is used to store  old colours until they're need again. You'll probably want to use it when drawing to avoid the risk of overwriting other colours accidentally. So for example, instead of this code:
+Ammo adds a "colour stack" to `love.graphics`, which is managed through `love.graphics.pushColor` and `love.graphics.popColor`. This stack is used to store old colours until they're need again. You'll probably want to use it when drawing to avoid the risk of overwriting other colours accidentally. So for example, instead of this code:
 
 ``` lua
 local r, g, b, a = love.graphics.getColor()
@@ -95,20 +95,49 @@ Stores the value from `love.graphics.getWidth`. This is set on initialisation, a
 
 ## love.mouse
 
-**getPosition()**  
-Returns the values of the new `love.mouse.getX` and `love.mouse.getY`.
+Due to the presence of a camera, Ammo defines three sets of functions to get the mouse's position: `raw`, `world`, and `rotated`. The `raw` functions are the original functions defined by LÖVE, returning unaltered coordinates (as in, relative to the screen). The `world` functions return coordinates relative to the `world`; they take the camera's position and zoom into account. Finally, the `rotated` functions do the same thing as the `world` functions, except they also take the camera's angle into account.
+
+`love.mouse.getX`, `getY`, and `getPosition` are set to the corresponding `world` functions by default. If you're going to rotate the camera at all, you should probably switch them to the `rotated` functions.
+
+### `raw`
 
 **getRawPosition()**  
-Returns values of the `love.mouse.getRawX` and `love.mouse.getRawY`.
+Returns the values of `love.mouse.getRawX` and `love.mouse.getRawY`.
 
 **getRawX()**  
-The original `love.mouse.getX`, returning the mouse's X position unaltered by the camera.
+The original `love.mouse.getX`, returning the mouse's X position relative to the screen.
 
 **getRawY()**  
-The original `love.mouse.getY`, returning the mouse's Y position unaltered by the camera.
+The original `love.mouse.getY`, returning the mouse's Y position relative to the screen.
 
-**getX()**  
-Transforms the value from `love.mouse.getRawX` by the camera's X position, and multiplies it by the camera's zoom level. Camera rotation isn't applied due to performance concerns.
+**switchToRaw()**
+Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `raw` functions.
 
-**getY()**  
-Transforms the value from `love.mouse.getRawY` by the camera's Y position, and multiplies it by the camera's zoom level. Camera rotation isn't applied due to performance concerns.
+
+### `world`
+
+**getWorldPosition()**  
+Returns the values of `love.mouse.getWorldX` and `love.mouse.getWorldY`.
+
+**getWorldX()**  
+Returns the mouse's X position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
+
+**getWorldY()**  
+Returns the mouse's Y position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
+
+**switchToWorld()**
+Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `world` functions. This is executed by default.
+
+### `rotated`
+
+**getRotatedPosition()**  
+Returns the values of `love.mouse.getRotatedX` and `love.mouse.getRotatedY`.
+
+**getRotatedX()**  
+Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ rotation.
+
+**getRotatedY()**  
+Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ rotation.
+
+**switchToRotated()**
+Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `rotated` functions.
