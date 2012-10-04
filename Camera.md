@@ -13,6 +13,9 @@ A `[[Vector]]` for the camera's position. Coordinates are top-left.
 **angle**  
 The angle of the camera (in radians). The camera will rotate around the of the screen.
 
+**world**  
+The world this camera is assigned to (if any).
+
 **x**  
 A shortcut to `Camera.pos.x`.
 
@@ -63,10 +66,16 @@ Sets the X and Y position of the camera.
 `x`: The X position to set. If `nil`, the X position won't be set.  
 `y`: The Y position to set. If `nil`, the Y position won't be set.
 
+**start()**  
+Called when the camera is assigned to a world. Does nothing by default.
+
+**stop()**  
+Called when the camera is no longer assigned to a world. Does nothing by default.
+
 **unset()**  
 Unsets the transformations made by `Camera.set`. This is called automatically by the world.
 
 **update(dt)**  
-Called by the world every frame during the update loop. This does nothing by default, but can be overridden.
+Called by the world every frame during the update loop. This does nothing by default.
 
 `dt`: The delta time.

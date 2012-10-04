@@ -48,6 +48,9 @@ A boolean dictating whether or not this world should update.
 **all**  
 All the entities this world is updating. Don't access this more than necessary, as it entails a call to `[[LinkedList]]:getAll`.
 
+**camera**  
+The world's current camera. If set to `nil`, a blank camera will be created (via `Camera:new()`); this is the default setting.
+
 **count**  
 The current number of entities contained within this world.
 
