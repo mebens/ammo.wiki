@@ -97,6 +97,8 @@ Stores the value from `love.graphics.getWidth`. This is set on initialisation, a
 
 Due to the presence of a camera, Ammo defines three sets of functions to get the mouse's position: `raw`, `world`, and `rotated`. The `raw` functions are the original functions defined by LÖVE, returning unaltered coordinates (as in, relative to the screen). The `world` functions return coordinates relative to the `world`; they take the camera's position and zoom into account. Finally, the `rotated` functions do the same thing as the `world` functions, except they also take the camera's angle into account.
 
+The `world` and `rotated` functions take an optional `camera` argument. By default these functions will use `ammo.world.camera` for their transformations, but you can make them use a different camera by giving this argument.
+
 `love.mouse.getX`, `getY`, and `getPosition` are set to the corresponding `world` functions by default. If you're going to rotate the camera at all, you should probably switch them to the `rotated` functions.
 
 ### `raw`
@@ -116,13 +118,13 @@ Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `raw` fun
 
 ### `world`
 
-**getWorldPosition()**  
+**getWorldPosition(camera)**  
 Returns the values of `love.mouse.getWorldX` and `love.mouse.getWorldY`.
 
-**getWorldX()**  
+**getWorldX(camera)**  
 Returns the mouse's X position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
 
-**getWorldY()**  
+**getWorldY(camera)**  
 Returns the mouse's Y position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
 
 **switchToWorld()**  
@@ -130,13 +132,13 @@ Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `world` f
 
 ### `rotated`
 
-**getRotatedPosition()**  
+**getRotatedPosition(camera)**  
 Returns the values of `love.mouse.getRotatedX` and `love.mouse.getRotatedY`.
 
-**getRotatedX()**  
+**getRotatedX(camera)**  
 Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ angle.
 
-**getRotatedY()**  
+**getRotatedY(camera)**  
 Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ angle.
 
 **switchToRotated()**  
