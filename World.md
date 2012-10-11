@@ -8,9 +8,11 @@ Note that entities are not the only thing a world can contain. In reality, it ca
 
 ### Layers
 
-Everything in the world is drawn in layers, which have entities assigned to them. Layers are indexed by numbers, which can be both negative and positive, where the lower the number, the higher the entities in it are drawn. Layers can also have a scale assigned to them; the camera will be applied with its coordinates multiplied by this scale. This allows you to create effects like parallax scrolling, where a scale of 1 is the playing field, scales less than 1 are background layers, and scales greater than 1 are foreground layers.
+Everything in the world is drawn in layers, which have entities assigned to them. Layers are indexed by numbers, which can be both negative and positive, where the lower the number, the higher the entities in it are drawn. Layers can have a scale assigned to them; the camera will be applied with its coordinates multiplied by this scale. This allows you to create effects like parallax scrolling, where a scale of 1 is the playing field, scales less than 1 are background layers, and scales greater than 1 are foreground layers.
 
-You can create layers in a couple of ways, one is to use `World:addLayer` or `World:setupLayers`. You can also just set the `layer` property in an entity; if the layer doesn't exist when the entity is added, it will be created, but with a default scale of 1.
+Layers have two optional callbacks you can use, one for before the layer is drawn, and one for after. These callbacks are referred to as "pre" and "post", respectively. You could use this to apply a shader to a particular layer, for example.
+
+You can create layers in a couple of ways, one is to use `World:addLayer` or `World:setupLayers`. You can also just set the `layer` property in an entity; if the layer doesn't exist when the entity is added, it will be created, though you won't be able to set its scale and callbacks.
 
 ### Filters
 
@@ -76,11 +78,21 @@ Adds the function as a draw filter.
 
 `func`: A function receiving the entity.
 
-**addLayer(index, scale)**  
+**addLayer(index, scale, pre, post)**  
 Creates a new layer in the world. Note that if a layer already exists at this index, this will overwrite it, therefore it's best to call this before any entities are added.
 
-`index`: The index for this layer.
+`index`: The index for this layer.  
 `scale`: The scale for this layer. Defaults to 1.
+`pre`: The pre callback. Defaults to `nil`.  
+`post`: The post callback. Defaults to `nil`.
+
+**addLayer(t)**  
+Alternate form of `addLayer`, using a table to provide the arguments. For example, `addLayer{15, pre = func1, post = func2}`.
+
+`index`: `t[1]` or `t.index`.  
+`scale`: `t[2]` or `t.scale`.  
+`pre`: `t.pre`.  
+`post`: `t.post`.
 
 **addUpdateFilter(func)**  
 
@@ -126,3 +138,5 @@ Called when this world is no longer the current one. This does nothing by defaul
 
 **update(dt)**  
 The update callback called by `[[ammo]].update`. It loops through all the entities, calling `update` on everything active. If you override this, you must call it using `World.update(self, dt)`.
+
+`dt`: Delta time.
