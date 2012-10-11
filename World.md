@@ -87,7 +87,11 @@ Creates a new layer in the world. Note that if a layer already exists at this in
 `post`: The post callback. Defaults to `nil`.
 
 **addLayer(t)**  
-Alternate form of `addLayer`, using a table to provide the arguments. For example, `addLayer{15, pre = func1, post = func2}`.
+Alternate form of `addLayer`, using a table to provide the arguments. For example:
+
+``` lua
+self:addLayer{15, 1, pre = func1, post = func2}
+```
 
 `index`: `t[1]` or `t.index`.  
 `scale`: `t[2]` or `t.scale`.  
@@ -120,10 +124,17 @@ Marks one or more entities for removal from the world, if of course they already
 Removes all entities from the world.
 
 **setupLayers(t)**  
-Allows you to add multiple layers in one call via a table. It uses the key as the index, and the value as the scale. An example:
+Allows you to add multiple layers in one call via a table. The key is the index, and value can be either a number or a table. If a number, it will denote the scale. If a table, it will be handled similar to `World:addLayer`, expect the index is absent and the scale is `t[1]` instead of `t[2]`.
+
+An example:
 
 ``` lua
-self:setupLayers{ -2 = 3, -1 = 2, 0 = 1, 1 = 0.8, 3 = 0.6 }
+self:setupLayers{
+  -1 = 2,
+  0 = { 1, pre = someFunc, post = fooBar },
+  1 = 0.8,
+  3 = 0.6
+}
 ```
 
 See `World:addLayer` for more.
