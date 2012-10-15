@@ -26,5 +26,6 @@ In case you're wondering, the name "Ammo" is derived from the Latin word "amo", 
 There's a number of extension modules which can be independently hooked into Ammo:
 
 * [physics](https://github.com/BlackBulletIV/ammo-physics): An interface that allows you to connect Ammo's worlds and entities to love.physics.
+* [debug](https://github.com/BlackBulletIV/ammo-debug): A versatile, highly customisable debugging console.
 * [input](https://github.com/BlackBulletIV/ammo-input): A simple input mapping library.
 * [tweens](https://github.com/BlackBulletIV/ammo-tweens): A tweening library.
