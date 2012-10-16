@@ -1,9 +1,12 @@
 ### 0.1
 
-* 0.1.3
+* 0.1.4 (2012-10-17):
+    * Allowed `Sound` to be passed `SoundData` objects.
+    * Fixed `Sound` not setting `self._sources`.
+* 0.1.3 (2012-10-10):
     * Added pre and post callbacks for layers.
     * Updated World's addLayer and setupLayers to take tables.
     * Fixed LinkedList's pop and shift functions.
-* 0.1.2: Fixed and updated Vector operators. Changed ammo.version to a string.
-* 0.1.1: Fixed World.visible not working.
-* 0.1.0: Initial release.
+* 0.1.2 (2012-10-08): Fixed and updated Vector operators. Changed ammo.version to a string.
+* 0.1.1 (2012-10-06): Fixed World.visible not working.
+* 0.1.0 (2012-10-03): Initial release.
