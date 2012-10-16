@@ -1,4 +1,4 @@
-`Vector` is a class represents a two-dimensional vector (or, point). Thanks to [`hump.vector`](https://github.com/vrld/hump/blob/master/vector.lua), on which this class is largely based.
+`Vector` is a class that represents a two-dimensional vector (or, point). Thanks to [`hump.vector`](https://github.com/vrld/hump/blob/master/vector.lua), on which this class is largely based.
 
 ### Properties
 
