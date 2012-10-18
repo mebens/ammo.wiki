@@ -1,3 +1,13 @@
+### 0.2
+
+* 0.2.0 (2012-10-18):
+    * `Sound` now uses a dynamically growing pool of sources.
+    * Added the `loop`, `clearStopped`, and `clearAll` methods to `Sound`.
+    * Added `Sound.count`.
+    * Added `math.length`.
+    * Fixed and updated `Sound`'s `pause`, `resume`, `rewind`, and `stop` methods.
+    * Removed `love.audio._sounds` and `love.audio._update`.
+
 ### 0.1
 
 * 0.1.4 (2012-10-17):
