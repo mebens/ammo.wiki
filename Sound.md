@@ -10,7 +10,7 @@ All you really need to know is that you should use short sounds for stuff like s
 
 ### Source Pools
 
-`Sound` manages sources by maintaining a dynamically growing pool (or, collection) of them. When `Sound:play` is called, `Sound` will look for a source in the pool that is not playing (determined via [`Source:isStopped`](https://love2d.org/wiki/Source:isStopped)); if it finds one, it will use that source to play the sound. If a stopped source can't be found, a new one will be created and added to the pool. This means the pool will dynamically grow to the needs of the sound.
+`Sound` manages sources by maintaining a dynamically growing pool (or, collection) of them. When `Sound:play` is called, `Sound` will look for a source in the pool that is not playing (determined via [`Source:isStopped`](http://love2d.org/wiki/Source:isStopped)); if it finds one, it will use that source to play the sound. If a stopped source can't be found, a new one will be created and added to the pool. This means the pool will dynamically grow to the needs of the sound.
 
 If you want to clear the pool of all stopped sources, or even every source, stopped or not, you can use `Sound:clearStopped` or `Sound:clearAll`, respectively.
 
@@ -48,7 +48,7 @@ Initialises the sound.
 Removes all sources, stopped or not, from the pool.
 
 **clearStopped()**  
-Removes all stopped sources (determined via determined via [`Source:isStopped`](https://love2d.org/wiki/Source:isStopped)) from the pool.
+Removes all stopped sources (determined via determined via [`Source:isStopped`](http://love2d.org/wiki/Source:isStopped)) from the pool.
 
 **loop(volume, pan)**  
 Same as `Sound:play`, but sets the source to loop before returning it.
