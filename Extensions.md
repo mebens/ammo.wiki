@@ -5,7 +5,7 @@ Ammo adds and modifies a number of methods and properties in the libraries of bo
 Thanks to [FlashPunk](http://flashpunk.net) for the mathematics in most of these functions.
 
 **angle(x1, y1, x2, y2)**  
-Returns the angle (in radians) between the two points specified.
+Returns the angle (in radians) between the two points.
 
 `x1`: The X coordinate of the first point.  
 `y1`: The Y coordinate of the first point.  
@@ -18,6 +18,28 @@ Returns `x`, making sure it is within the minimum and maximum values.
 `x`: The value.  
 `min`: The minimum value.  
 `max`: The maximum value.
+
+**distance(x1, y1, x2, y2)**  
+Returns the distance between the two points.
+
+`x1`: The X coordinate of the first point.  
+`y1`: The Y coordinate of the first point.  
+`x2`: The X coordinate of the second point.  
+`y2`: The Y coordinate of the second point.
+
+**dot(x1, y1, x2, y2)**  
+Returns the dot product of the two points.
+
+`x1`: The X coordinate of the first point.  
+`y1`: The Y coordinate of the first point.  
+`x2`: The X coordinate of the second point.  
+`y2`: The Y coordinate of the second point.
+
+**length(x, y)**  
+Returns the length of the point from (0, 0).
+
+`x`: The X coordinate.  
+`y`: The Y coordinate.
 
 **lerp(a, b, t)**  
 Performs a liner interpolation between two values. For example, when `t` is 0, `a` will be returned, when `t` is 1, `b` will be returned, when `t` is 0.5, a value half-way between `a` and `b` will be returned, and so on.
@@ -47,13 +69,6 @@ Finds the sign of the value. Returns 1 if `x > 0`, -1 if `x < 0`, and 0 when `x 
 
 **tau**  
 Equal to `math.pi * 2`. Very useful when dealing with radians. Some believe this to be the proper circle constant. More information at [tauday.com](http://tauday.com/).
-
-## table
-
-**table.copy(t)**  
-Returns a new table will all the elemnts of `t` copied into it. Note that this doesn't do deep-copying, but it does copy the metatable.
-
-`t`: The table you want copied.
 
 ## love.graphics
 

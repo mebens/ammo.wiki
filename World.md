@@ -112,8 +112,8 @@ Returns how many entities belonging to this class are contained in the world.
 **draw()**  
 The draw callback called by `[[ammo]].draw`. This loops through all the layers calling `draw` on everything visible. If you override this, you must call it using `World.draw(self)`.
 
-**getIterator()**  
-Returns the iterator for the `[[LinkedList]]` that contains all the entities in the world.
+**iterate()**  
+Returns the iterator for the `[[LinkedList]]` that contains all the entities in the world (by calling `[[LinkedList]]:iterate`).
 
 **remove(...)**  
 Marks one or more entities for removal from the world, if of course they already belong to this world. They will be removed at the end of the frame.
