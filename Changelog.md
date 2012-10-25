@@ -1,5 +1,12 @@
 ### 0.2
 
+* 0.2.1 (2012-10-25):
+    * Added `math.dot`.
+    * Any entities added or removed before the world is set are now processed before `World:start` is called.
+    * Renamed `World:getIterator` to `World:iterate`.
+    * Renamed `LinkedList:getIterator` to `LinkedList:iterate`.
+    * Moved `LinkedList:getAll` to the property `LinkedList.all.`
+    * Removed `table.copy`.
 * 0.2.0 (2012-10-18):
     * `Sound` now uses a dynamically growing pool of sources.
     * Added the `loop`, `clearStopped`, and `clearAll` methods to `Sound`.
