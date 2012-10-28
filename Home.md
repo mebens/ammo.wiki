@@ -18,7 +18,7 @@ In case you're wondering, the name "Ammo" is derived from the Latin word "amo", 
 * `[[Sound]]` - A class that makes it easier to manage sounds.
 * `[[Vector]]` - A data structure for 2D vectors.
 * `[[LinkedList]]` - A linked list data structure. Used internally.
-* [[Extensions]] - Lists the changes made to the APIs of Lua and LÖVE.
+* [[API Extensions]] - Lists the changes made to the APIs of Lua and LÖVE.
 * [[Files]] - Gives information about each file and what it does.
 
 ## Extensions

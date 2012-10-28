@@ -12,7 +12,7 @@ Loads all the other files and sets up the `[[ammo]]` module. Note that if you ha
 
 Adds and overrides a number of functions in Lua and LÖVE's API. It also defines `Object:enableAccessors` and `Object:applyAccessors` in MiddleClass's `Object` class, so make sure not to define these functions yourself.
 
-You can read more at the [[Extensions]] page.
+You can read more at the [[API Extensions]] page.
 
 ### core/Camera.lua
 
