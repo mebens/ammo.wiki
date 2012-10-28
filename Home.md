@@ -29,3 +29,17 @@ There's a number of extension modules which can be independently hooked into Amm
 * [debug](https://github.com/BlackBulletIV/ammo-debug): A versatile, highly customisable debugging console.
 * [input](https://github.com/BlackBulletIV/ammo-input): A simple input mapping library.
 * [tweens](https://github.com/BlackBulletIV/ammo-tweens): A tweening library.
+
+## External Libraries
+
+The only external library required is [MiddleClass](https://github.com/kikito/middleclass), version 2.0. If you've cloned Ammo's Git repository, you can automatically download MiddleClass into the `lib/middleclass` folder:
+
+``` bash
+git submodule update --init
+```
+
+Other than MiddleClass and the extensions above, here's a few other external libraries you may want to use:
+
+* [strong](https://github.com/BlackBulletIV/strong): A string-enhancing library.
+* [inspect.lua](https://github.com/kikito/inspect.lua): Converts a table into a human-readable string. Useful for debugging.
+* [carpenter](https://github.com/BlackBulletIV/carpenter): A table-enhancing library. A work in progress at present.
