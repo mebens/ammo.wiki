@@ -72,7 +72,7 @@ Equal to `math.pi * 2`. Very useful when dealing with radians. Some believe this
 
 ## love.graphics
 
-Ammo adds a "colour stack" to `love.graphics`, which is managed through `love.graphics.pushColor` and `love.graphics.popColor`. This stack is used to store old colours until they're need again. You'll probably want to use it when drawing to avoid the risk of overwriting other colours accidentally. So for example, instead of this code:
+Ammo adds two functions, `love.graphics.storeColor` and `love.graphics.resetColor`, which help to avoid overwriting the current colour. `storeColor` stores the current colour, and `resetColor` sets the colour back to what was stored. So, instead of doing this:
 
 ``` lua
 local r, g, b, a = love.graphics.getColor()
@@ -84,26 +84,32 @@ love.graphics.setColor(r, g, b, a)
 You could do this:
 
 ``` lua
-love.graphics.pushColor(newColor)
+love.graphics.storeColor()
+love.graphics.setColor(newColor)
 -- draw stuff
-love.graphics.popColor()
+love.graphics.resetColor()
 ```
 
-Since it's a stack, you can store multiply colours at once, though you probably won't need to do this.
+`World:draw` automatically calls `storeColor` and `resetColor` before and after drawing each entity, respectively. Therefore, if you're drawing inside an entity's draw function, you needn't worry about calling these:
+
+``` lua
+function Player:draw()
+  love.graphics.setColor(self.color)
+  -- ...
+end
+```
 
 **height**  
 Stores the value from `love.graphics.getHeight`. This is set on initialisation, and updated when `love.graphics.setMode` is successfully called.
 
-**popColor()**  
-Removes (pops) the top colour from the colour stack and sets it as the current colour.
-
-**pushColor(...)**  
-Sets the colour to the one specified, and stores (pushes) the current colour to the colour stack.
-
-`...`: Four parameters, or a table, specifying the new colour.
+**resetColor()**  
+Sets the colour back to whatever was stored by `storeColor`.
 
 **setMode(width, height, fullscreen, vsync, fsaa)**  
 Overridden to update `love.graphics.width` and `love.graphics.height`. Behaves in the same way as the original method.
+
+**storeColor()**  
+Stores the current colour for later use by `resetColor`.
 
 **width**  
 Stores the value from `love.graphics.getWidth`. This is set on initialisation, and updated when `love.graphics.setMode` is successfully called.
