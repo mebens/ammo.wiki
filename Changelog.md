@@ -1,5 +1,10 @@
 ### 0.2
 
+* 0.2.2 (2012-11-07):
+    * Renamed `love.graphics.pushColor` and `popColor` to `storeColor` and `resetColor`.
+    * Heavily changed how `storeColor` and `resetColor`. `storeColor` no longer maintains a stack, but one colour. It no longer sets a colour. `resetColor` sets the colour back to what was stored.
+    * `storeColor` and `resetColor` are called by `World:draw` before and after drawing each entity, respectively.
+    * `ammo.world` is automatically set to `World:new()` when `core/init.lua` is loaded.
 * 0.2.1 (2012-10-25):
     * Added `math.dot`.
     * Any entities added or removed before the world is set are now processed before `World:start` is called.
