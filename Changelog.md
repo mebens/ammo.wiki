@@ -1,18 +1,18 @@
 ### 0.2
 
-* 0.2.2 (2012-11-07):
+* 0.2.2 (2012-11-07)
     * Renamed `love.graphics.pushColor` and `popColor` to `storeColor` and `resetColor`.
     * Heavily changed how `storeColor` and `resetColor`. `storeColor` no longer maintains a stack, but one colour. It no longer sets a colour. `resetColor` sets the colour back to what was stored.
     * `storeColor` and `resetColor` are called by `World:draw` before and after drawing each entity, respectively.
     * `ammo.world` is automatically set to `World:new()` when `core/init.lua` is loaded.
-* 0.2.1 (2012-10-25):
+* 0.2.1 (2012-10-25)
     * Added `math.dot`.
     * Any entities added or removed before the world is set are now processed before `World:start` is called.
     * Renamed `World:getIterator` to `World:iterate`.
     * Renamed `LinkedList:getIterator` to `LinkedList:iterate`.
     * Moved `LinkedList:getAll` to the property `LinkedList.all.`
     * Removed `table.copy`.
-* 0.2.0 (2012-10-18):
+* 0.2.0 (2012-10-18)
     * `Sound` now uses a dynamically growing pool of sources.
     * Added the `loop`, `clearStopped`, and `clearAll` methods to `Sound`.
     * Added `Sound.count`.
@@ -22,15 +22,17 @@
 
 ### 0.1
 
-* 0.1.4 (2012-10-17):
+* 0.1.4 (2012-10-17)
     * Allowed `Sound` to be passed `SoundData` objects.
     * Fixed `Sound` not setting `self._sources`.
-* 0.1.3 (2012-10-10):
+* 0.1.3 (2012-10-10)
     * Added pre and post callbacks for layers.
     * Updated World's addLayer and setupLayers to take tables.
     * Fixed LinkedList's pop and shift functions.
-* 0.1.2 (2012-10-08):
+* 0.1.2 (2012-10-08)
     * Fixed and updated Vector operators.
     * Changed ammo.version to a string.
-* 0.1.1 (2012-10-06): Fixed World.visible not working.
-* 0.1.0 (2012-10-03): Initial release.
+* 0.1.1 (2012-10-06)
+    * Fixed World.visible not working.
+* 0.1.0 (2012-10-03)
+    * Initial release.
