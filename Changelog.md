@@ -1,5 +1,9 @@
 ### 0.2
 
+* 0.2.3 (2012-11-16)
+    * `LinkedList`'s addition and removal functions no longer accept multiple arguments.
+    * Fixed `LinkedList:insert` not modifying the inserted element.
+    * Fixed `LinkedList:pop` and `LinkedList:shift` not using locals.
 * 0.2.2 (2012-11-07)
     * Renamed `love.graphics.pushColor` and `popColor` to `storeColor` and `resetColor`.
     * Heavily changed how `storeColor` and `resetColor`. `storeColor` no longer maintains a stack, but one colour. It no longer sets a colour. `resetColor` sets the colour back to what was stored.
