@@ -14,6 +14,8 @@ Contains a string indicating the current version. For example, "1.2.7".
 **world**  
 The currently active game world, which must be an instance of `[[World]]` or `nil`. `ammo` will process this world, calling its callbacks when needed.
 
+**default**
+Contains the default instance of `[[World]]` that is set when ammo.world isn't set. Setting this to nil will automatically set this to a Brand New [[World]].
 ## Methods
 
 **draw()**  
