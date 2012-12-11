@@ -9,9 +9,6 @@ Usually, you'll want to create a subclass for each distinct type of entity you'l
 **active**  
 A boolean dictating whether or not this entity should have its `update` callback called by the world.
 
-**height**  
-The height of this entity, defaulting to 0. Note that this isn't used for anything internally.
-
 **layer**  
 The current layer on which this entity is being drawn. If the layer you set this to doesn't already exist in the world, it will be created with a default scale of 1. See `[[World]]` for more information.
 
@@ -24,9 +21,6 @@ A `[[Vector]]` for the position of this entity. Note that this is local to the c
 **visible**  
 A boolean dictating whether or no this entity should have its `draw` callback called by the world.
 
-**width**  
-The width of this entity, defaulting to 0. Note that this isn't used for anything internally.
-
 **world**  
 The current world to which this entity is attached. If you set this, the entity will be removed from the current world and added to the new one. Setting this to `nil` is shortcut for removing the entity from the current world.
 
@@ -38,13 +32,11 @@ A shortcut to `Entity.pos.y`.
 
 ## Methods
 
-**initialize(x, y, width, height)**  
+**initialize(x, y)**  
 Initialises the entity. When overriding this in your subclasses, you must call this using `Entity.initialize(self)`.
 
 `x`: Sets the X position. Defaults to 0.
 `y`: Sets the Y position. Defaults to 0.
-`width`: Sets the width. Defaults to 0.
-`height`: Sets the height. Defaults to 0.
 
 **added()**  
 Called by the world right after this entity has been added to its world. This does nothing by default.
@@ -59,32 +51,8 @@ function Player:draw()
 end
 ```
 
-**getPosition()**  
-Returns `Entity.x` and `Entity.y`.
-
-**getSize()**  
-Returns `Entity.width` and `Entity.height`.
-
-**move(dx, dy)**  
-Adds `dx` and `dy` to this entity's X and Y positions, respectively.
-
-`dx`: The X distance to move by.  
-`dy`: The Y distance to move by.
-
 **removed()**  
 Called right _before_ this entity is removed from its world. This does nothing by default.
-
-**setPosition(x, y)**  
-Sets this entity's x and y position.
-
-`x`: The X position to set. If `nil`, the X position won't be set.  
-`y`: The Y position to set. If `nil`, the Y position won't be set.
-
-**setSize(width, height)**  
-Sets this entity's width and height.
-
-`width`: The width to set. If `nil`, the width won't be set.
-`height`: The height to set. If `nil`, the height won't be set.
 
 **update(dt)**  
 Called by the world at this time this entity should update itself. This does nothing by default. An example would be:
