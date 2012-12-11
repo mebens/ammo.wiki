@@ -24,12 +24,6 @@ Initialises the list.
 `nextProp`: The property set in each element to specify the next element. Defaults to "_next".  
 `prevProp`: The property set in each element to specify the previous element. Defaults to "_prev".
 
-**bringForward(node)**  
-
-
-**bringToFront(node)**  
-
-
 **clear(complete)**  
 Clears the list of all elements. By default it just resets `first`, `last`, and `length`. However, if you specify `complete` as `true`, it will loop through all elements and set their references to the next and previous elements to `nil`.
 
@@ -64,12 +58,6 @@ Adds `node` to the end of the list.
 Removes `node` from the list.
 
 `node`: The element to remove.
-
-**sendBackward(node)**  
-
-
-**sendToBack(node)**  
-
 
 **shift()**  
 Removes and returns the first element.
