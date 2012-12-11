@@ -14,34 +14,6 @@ Layers have two optional callbacks you can use, one for before the layer is draw
 
 You can create layers in a couple of ways, one is to use `World:addLayer` or `World:setupLayers`. You can also just set the `layer` property in an entity; if the layer doesn't exist when the entity is added, it will be created, though you won't be able to set its scale and callbacks.
 
-### Filters
-
-A filter is a function which is called every time an entity is updated or drawn (depending on which type of filter it is). The function's first parameter will be the entity. Note that in most cases, filters are not something you would need to use.
-
-#### Update Filters
-
-Update filters will receive the current entity and the delta time, and are called whenever an entity is updated. You can add them to a world using `World:addUpdateFilter`. As an example:
-
-``` lua
-world:addUpdateFilter(function(e, dt)
-  if e.vel then e.vel.y = e.vel.y + world.gravity * dt end
-end)
-```
-
-#### Draw Filters
-
-Draw filters will only receive the current entity being drawn (or not). These filters will still be called even if the entity is invisible. You can add them to a world using `World:addDrawFilter`. As an example:
-
-``` lua
-world:addDrawFilter(function(e)
-  if instanceOf(Entity, e) then
-    love.graphics.pushColor(255, 255, 255)
-    love.graphics.rectangle("line", e.x, e.y, e.width, e.height)
-    love.graphics.popColor()
-  end
-end)
-```
-
 ## Properties
 
 **active**  
@@ -72,12 +44,6 @@ Marks one or more entities to be added to the world, if of course they don't cur
 
 `...`: One or more entities.
 
-**addDrawFilter(func)**  
-
-Adds the function as a draw filter.
-
-`func`: A function receiving the entity.
-
 **addLayer(index, scale, pre, post)**  
 Creates a new layer in the world. Note that if a layer already exists at this index, this will overwrite it, therefore it's best to call this before any entities are added.
 
@@ -97,12 +63,6 @@ self:addLayer{15, 1, pre = func1, post = func2}
 `scale`: `t[2]` or `t.scale`.  
 `pre`: `t.pre`.  
 `post`: `t.post`.
-
-**addUpdateFilter(func)**  
-
-Adds the function as an update filter.
-
-`func`: A function receiving the entity and (optionally) the delta time.
 
 **classCount(cls)**  
 Returns how many entities belonging to this class are contained in the world.
