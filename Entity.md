@@ -35,7 +35,7 @@ A shortcut to `Entity.pos.y`.
 **initialize(x, y)**  
 Initialises the entity. When overriding this in your subclasses, you must call this using `Entity.initialize(self)`.
 
-`x`: Sets the X position. Defaults to 0.
+`x`: Sets the X position. Defaults to 0.  
 `y`: Sets the Y position. Defaults to 0.
 
 **added()**  
