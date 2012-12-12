@@ -1,6 +1,6 @@
 `Vector` is a class that represents a two-dimensional vector (or, point). Thanks to [`hump.vector`](https://github.com/vrld/hump/blob/master/vector.lua), on which this class is largely based.
 
-### Properties
+## Properties
 
 **x**  
 The X coordinate of this vector.
@@ -8,7 +8,7 @@ The X coordinate of this vector.
 **y**  
 The Y coordinate of this vector.
 
-### Methods
+## Methods
 
 **initialize(x, y)**  
 Initialises the vector.
@@ -60,7 +60,7 @@ Sets this vector's X and Y coordinates.
 **unpack()**  
 Returns both the X and Y coordinates of this vector.
 
-### Operators
+## Operators
 
 **__add(v)**  
 If `v` is a vector, it will add the two vectors' coordinates together and return the resulting vector. If `v` is a number it will return a copy of this vector with `v` added to both coordinates.
