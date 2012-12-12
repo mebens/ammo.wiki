@@ -29,6 +29,7 @@ There's a number of extension modules which can be independently hooked into Amm
 * [debug](https://github.com/BlackBulletIV/ammo-debug): A versatile, highly customisable debugging console.
 * [input](https://github.com/BlackBulletIV/ammo-input): A simple input mapping library.
 * [tweens](https://github.com/BlackBulletIV/ammo-tweens): A tweening library.
+* [assets](https://github.com/BlackBulletIV/ammo-assets): A simple asset management library.
 
 ## External Libraries
 
