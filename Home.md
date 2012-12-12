@@ -39,8 +39,6 @@ The only external library required is [MiddleClass](https://github.com/kikito/mi
 git submodule update --init
 ```
 
-Alternatively, you could not run that command and just include MiddleClass yourself from some other directory.
-
 Other than MiddleClass and the extensions above, here's a few other external libraries you may want to use:
 
 * [strong](https://github.com/BlackBulletIV/strong): A string-enhancing library.
