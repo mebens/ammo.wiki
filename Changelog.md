@@ -5,10 +5,10 @@
     * Added new syntax for callbacks in `World:setupLayers`; allows functions to elements in the table argument.
     * Added error checking to `love.graphics.setMode`.
     * Fixed `LinkedList:clear`.
-    * Removed position/size functions from `Entity` (`move`, `getPosition`, `setPosition`, `getSize`, `setSize`).
+    * Removed position/size functions from `Entity` (`move`, `getPosition`, `setPosition`, `getSize`, and `setSize`).
     * Removed `Entity.width`, `Entity.height`, and the corresponding parameters from `Entity:initialize`.
     * Removed filter functionality from `World`.
-    * Removed four unused functions from `LinkedList` (`bringForward`, `sendBackward`, `bringToFront`, `sendToBack`).
+    * Removed four unused functions from `LinkedList` (`bringForward`, `sendBackward`, `bringToFront`, and `sendToBack`).
     * Removed `ammo.version`.
 
 ### 0.2
