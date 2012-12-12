@@ -84,16 +84,17 @@ Marks one or more entities for removal from the world, if of course they already
 Removes all entities from the world.
 
 **setupLayers(t)**  
-Allows you to add multiple layers in one call via a table. The key is the index, and value can be either a number or a table. If a number, it will denote the scale. If a table, it will be handled similar to `World:addLayer`, expect the index is absent and the scale is `t[1]` instead of `t[2]`.
+Allows you to add multiple layers in one call via a table. The key is the index, and value can be either a number, table, or function. If a number, it will denote the scale. If a table, it will be handled similar to `World:addLayer`, expect the index is absent and the scale is `t[1]` instead of `t[2]`. If a function, it will be set as the pre callback of the previous element. If the function is the table's first element, it will be set as the post callback of the following element.
 
 An example:
 
 ``` lua
 self:setupLayers{
-  -1 = 2,
-  0 = { 1, pre = someFunc, post = fooBar },
+  -1 = 2, -- sets the scale
+  0 = { 1, pre = someFunc, post = fooBar }, -- sets the pre and post callbacks
   1 = 0.8,
-  3 = 0.6
+  3 = 0.6,
+  preCallback -- this function will be set as the pre callback of layer 3
 }
 ```
 
