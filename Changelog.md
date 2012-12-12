@@ -1,3 +1,16 @@
+### 1.0
+
+* 1.0.0 (unreleased)
+    * Added `ammo.default`. `ammo.world` reverts to this when it is set to `nil`.
+    * Added new syntax for callbacks in `World:setupLayers`; allows functions to elements in the table argument.
+    * Added error checking to `love.graphics.setMode`.
+    * Fixed `LinkedList:clear`.
+    * Removed position/size functions from `Entity` (`move`, `getPosition`, `setPosition`, `getSize`, `setSize`).
+    * Removed `Entity.width`, `Entity.height`, and the corresponding parameters from `Entity:initialize`.
+    * Removed filter functionality from `World`.
+    * Removed four unused functions from `LinkedList` (`bringForward`, `sendBackward`, `bringToFront`, `sendToBack`).
+    * Removed `ammo.version`.
+
 ### 0.2
 
 * 0.2.3 (2012-11-16)
