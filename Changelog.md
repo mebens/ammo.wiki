@@ -1,5 +1,7 @@
 ### 1.0
 
+* 1.0.1 (2012-12-30)
+    * `ammo.update` no longer sets `_G.dt`.
 * 1.0.0 (2012-12-13)
     * Added `ammo.default`. `ammo.world` reverts to this when it is set to `nil`.
     * Added new syntax for callbacks in `World:setupLayers`; allows functions to elements in the table argument.
