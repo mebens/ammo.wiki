@@ -1,5 +1,8 @@
 ### 1.0
 
+* 1.0.2 (2013-08-30)
+    * Removed functions as values from World:setupLayer, as it wasn't working properly.
+    * oldSetMode is now stored in love.graphics.oldSetMode.
 * 1.0.1 (2012-12-30)
     * `ammo.update` no longer sets `_G.dt`.
 * 1.0.0 (2012-12-13)
