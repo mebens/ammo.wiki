@@ -2,7 +2,7 @@ Ammo is a library for the [LÖVE](http://love2d.org) (or, Love2D) game engine. I
 
 In case you're wondering, the name "Ammo" is derived from the Latin word "amo", which means "to love, like, be fond of, cherish." Most libraries for LÖVE have their names somewhat related to the term or concept of love, so I decided I'd combine the Latin word with "ammunition".
 
-**Current Version: 1.0.1**
+**Current Version: 1.0.2**
 
 ## Pages
 
