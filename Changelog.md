@@ -1,3 +1,10 @@
+### 1.1
+
+* 1.1.0 (2014-12-10)
+    * Moved `love.graphics.setMode` to `love.window.setMode` (0.9.x compatibility)
+    * Added `table.copy` back in
+    * Removed `love.graphics.oldSetMode`
+
 ### 1.0
 
 * 1.0.2 (2013-08-30)
