@@ -105,9 +105,6 @@ Stores the value from `love.graphics.getHeight`. This is set on initialisation, 
 **resetColor()**  
 Sets the colour back to whatever was stored by `storeColor`.
 
-**setMode(width, height, fullscreen, vsync, fsaa)**  
-Overridden to update `love.graphics.width` and `love.graphics.height`. Behaves in the same way as the original method.
-
 **storeColor()**  
 Stores the current colour for later use by `resetColor`.
 
@@ -164,3 +161,8 @@ Returns the mouse's X position relative to the world. Takes into account the cam
 
 **switchToRotated()**  
 Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `rotated` functions.
+
+## love.window
+
+**setMode(width, height, flags)**  
+Overridden to update `love.graphics.width` and `love.graphics.height`. Behaves in the same way as the original method.
