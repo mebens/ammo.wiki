@@ -6,7 +6,7 @@ Loads MiddleClass and the Ammo library. The only difference between loading this
 
 ### core/init.lua
 
-Loads all the other files and sets up the `[[ammo]]` module. Note that if you haven't already defined `love.update`, it will be set to `ammo.update` (as in `love.update = ammo.update`). The same thing goes for `love.draw` and `ammo.draw`.
+Loads all the other files and sets up the [[ammo]] module. Note that if you haven't already defined `love.update`, it will be set to `ammo.update` (as in `love.update = ammo.update`). The same thing goes for `love.draw` and `ammo.draw`.
 
 ### core/extensions.lua
 
@@ -16,24 +16,24 @@ You can read more at the [[API Extensions]] page.
 
 ### core/Camera.lua
 
-Defines the `[[Camera]]` class.
+Defines the [[Camera]] class.
 
 ### core/LinkedList.lua
 
-Defines the `[[LinkedList]]` class.
+Defines the [[LinkedList]] class.
 
 ### core/Vector.lua
 
-Defines the `[[Vector]]` class.
+Defines the [[Vector]] class.
 
 ### core/Entity.lua
 
-Defines the `[[Entity]]` class.
+Defines the [[Entity]] class.
 
 ### core/World.lua
 
-Defines the `[[World]]` class.
+Defines the [[World]] class.
 
 ### core/Sound.lua
 
-Defines the `[[Sound]]` class.
+Defines the [[Sound]] class.
