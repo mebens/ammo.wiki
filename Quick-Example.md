@@ -74,9 +74,10 @@ function Player:update(dt)
 end
 
 function Player:draw()
-  love.graphics.pushColor(self.color)
+  love.graphics.storeColor()
+  love.graphics.setColor(self.color)
   love.graphics.rectangle("fill", self.x - self.width / 2, self.y - self.height / 2, self.width, self.height)
-  love.graphics.popColor()
+  love.graphics.resetColor()
 end
 ```
 
