@@ -8,7 +8,7 @@
     * Updated camera coordinate bounding. Removed `processCoordinate` and added `bindX`, `bindY`, and `bindPosition`.
     * Updated world mouse position functions to use centre-based coordinates.
     * Removed functions and indexes relating to class counts and names from `World`.
-    * `World` no requires entities to have `active` set to `true` in order to update. In order to do this, `active` must now be explicitly `false`.
+    * `World` no longer requires entities to have `active` set to `true` in order to update. For an entity to be ignored, `active` must now be explicitly `false`.
 
 ### 1.1
 
