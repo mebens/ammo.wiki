@@ -1,3 +1,15 @@
+### Next Release
+
+* 1.2.0
+    * Assets, physics, input, and tweens extensions are now bundled with the main repo in subfolders.
+    * Added `modules.lua` to include all extensions/modules.
+    * Updated to Middleclass 4.0.
+    * `Camera` now uses centre-based coordinates.
+    * Updated camera coordinate bounding. Removed `processCoordinate` and added `bindX`, `bindY`, and `bindPosition`.
+    * Updated world mouse position functions to use centre-based coordinates.
+    * Removed functions and indexes relating to class counts and names from `World`.
+    * `World` no requires entities to have `active` set to `true` in order to update. In order to do this, `active` must now be explicitly `false`.
+
 ### 1.1
 
 * 1.1.0 (2014-12-10)
