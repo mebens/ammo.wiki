@@ -9,6 +9,7 @@
     * Updated/fixed world and rotated mouse position functions using centre-based coordinates.
     * Removed functions and indexes relating to class counts and names from `World`.
     * `World` no longer requires entities to have `active` set to `true` in order to update. For an entity to be ignored, `active` must now be explicitly `false`.
+    * Added `PhysicalEntity:drawShape` with support for polygons and circles.
 
 ### 1.1
 
