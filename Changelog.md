@@ -5,7 +5,9 @@
     * Added `modules.lua` to include all extensions/modules.
     * Updated to Middleclass 4.0.
     * `Camera` now uses centre-based coordinates.
-    * Updated camera coordinate bounding. Removed `processCoordinate` and added `bindX`, `bindY`, and `bindPosition`.
+    * Removed `processCoordinate` from `Camera` and added `bindX`, `bindY`, and `bind`.
+    * Coordinate binding in `Camera` is no longer automatic.
+    * `Camera` bounds are now kept in a simpler `{ x1, y1, x2, y2 }` table.
     * Updated/fixed world and rotated mouse position functions using centre-based coordinates.
     * Removed functions and indexes relating to class counts and names from `World`.
     * `World` no longer requires entities to have `active` set to `true` in order to update. For an entity to be ignored, `active` must now be explicitly `false`.
