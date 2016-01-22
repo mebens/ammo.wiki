@@ -1,4 +1,4 @@
-The `Camera` class stores the information needed for a camera, and handles the applying of the necessary transformations. To put it simply, the camera universally alters where things are drawn without the need for changing the coordinates of everything in the world. Each [[`World`]] has a camera of its own residing in `[[World]].camera`.
+The `Camera` class stores the information needed for a camera, and handles the applying of the necessary transformations. To put it simply, the camera universally alters where things are drawn without the need for changing the coordinates of everything in the world. Each [[World]] has a camera of its own residing in `World.camera`.
 
 You can subclass `Camera` to create your own types of cameras. For example, you could override `Camera:update` to follow the player.
 
