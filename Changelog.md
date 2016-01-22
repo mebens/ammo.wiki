@@ -2,8 +2,10 @@
 
 * 1.2.0
     * Assets, physics, input, and tweens extensions are now bundled with the main repo in subfolders.
-    * Added `modules.lua` to include all extensions/modules.
+    * LÖVE 0.10.0 compatibility.
     * Updated to Middleclass 4.0.
+    * Added `input.wheel` as part of 0.10 compatibility.
+    * Added `PhysicalEntity:drawShape` with support for polygons and circles.
     * ---
     * `Camera` now uses centre-based coordinates.
     * Removed `processCoordinate` from `Camera` and added `bindX`, `bindY`, and `bind`.
@@ -14,8 +16,6 @@
     * Added option to disable use of camera when adding layers via `addLayer` or `setupLayers`.
     * Removed functions and indexes relating to class counts and names from `World`.
     * `World` no longer requires entities to have `active` set to `true` in order to update. For an entity to be ignored, `active` must now be explicitly `false`.
-    * ---
-    * Added `PhysicalEntity:drawShape` with support for polygons and circles.
 
 ### 1.1
 
