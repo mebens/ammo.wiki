@@ -1,11 +1,9 @@
-### Next Release
+### 1.2
 
-* 1.2.0
+* 1.2.0 (2016-01-26)
     * Assets, physics, input, and tweens extensions are now bundled with the main repo in subfolders.
     * LÖVE 0.10.0 compatibility.
     * Updated to Middleclass 4.0.
-    * Added `input.wheel` as part of 0.10 compatibility.
-    * Added `PhysicalEntity:drawShape` with support for polygons and circles.
     * ---
     * `Camera` now uses centre-based coordinates.
     * Removed `processCoordinate` from `Camera` and added `bindX`, `bindY`, and `bind`.
@@ -16,6 +14,15 @@
     * Added option to disable use of camera when adding layers via `addLayer` or `setupLayers`.
     * Removed functions and indexes relating to class counts and names from `World`.
     * `World` no longer requires entities to have `active` set to `true` in order to update. For an entity to be ignored, `active` must now be explicitly `false`.
+    * ---
+    * Added `input.wheel` as part of 0.10 compatibility.
+    * Added `PhysicalEntity:drawShape` with support for polygons and circles.
+    * Restructure of `tweens` module.
+    * Merged `AttrTween` with `Tween`, removing the former.
+    * Removed all of the specific "getter/setter" attributes from `Tween` and made existing ones public.
+    * Removed `Tween:reset`.
+    * Changed `delay` functions to use internal `Delay` class.
+    * Added `Entity:delay` and `Camera:delay` to `tweens` module.
 
 ### 1.1
 
