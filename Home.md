@@ -1,6 +1,6 @@
 **This wiki is currently for version 1.1.0. It should be updated to 1.2.0 soon.**
 
-==========
+-----
 
 Ammo is a library for the [LÖVE](http://love2d.org) (or, Love2D) game engine. It's purpose is to provide a simple, flexible organisational structure for your games. The core library itself is pretty lightweight, but can be extended easily (see below for a list of extensions available). Ammo was inspired heavily by the awesome [FlashPunk](http://flashpunk.net) engine.
 
