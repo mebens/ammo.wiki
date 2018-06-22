@@ -1,4 +1,4 @@
-The `Camera` class stores the information needed for a camera, and can apply the necessary transformations when drawing. To put it simply, the camera universally alters where things are drawn without the need for changing the coordinates of everything in the world. Each [[World]] has a camera of its own residing in `World.camera`.
+The `Camera` class stores the information needed for a camera, and can apply the necessary transformations when drawing. To put it simply, the camera universally alters where things are drawn without the need for changing the coordinates of everything in the world. Each [[World|Class: World]] has a camera of its own residing in `World.camera`.
 
 You can subclass `Camera` to create your own types of cameras. For example, you could override `Camera:update` to follow the player.
 
@@ -8,7 +8,7 @@ You can subclass `Camera` to create your own types of cameras. For example, you 
 A table in the form `{ x1, y1, x2, y2 }` containing the minimum and maximum X and Y positions to be used in the `bind` functions, where `x1, y1` are the minimums and `x2, y2` are the maximums. Initialised to `nil` by default.
 
 **pos**  
-A `[[Vector]]` for the camera's position. Coordinates are top-left.
+A [[Vector|Class: Vector]] for the camera's position. Coordinates are top-left.
 
 **angle**  
 The angle of the camera (in radians). The camera will rotate the screen (but not the window).

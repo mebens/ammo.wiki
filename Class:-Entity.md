@@ -1,6 +1,6 @@
 Entities are the core building blocks of your game. Every separate object within your game's world that needs to update and/or draw itself, will (or, should) be an entity. So in a simple shooter for example, the player, each enemy, and probably every bullet would be an entity.
 
-If you haven't read the documentation for [[World|Class: World]] already, then you probably should. Nevertheless, here's the basic relationship between entities and worlds. Worlds are containers which hold and process the group of entities which have been added to them. Entities can only be assigned to one world at a time, and this world will call all their callback functions, such as `update` and `draw`, at the appropriate time. For example, the entire chain for the `update` callback would be: `love.run` -> `love.update` -> `[[ammo|Module: ammo]].update` -> `[[World|Class: World]]:update` -> `Entity:update`.
+If you haven't read the documentation for [[World|Class: World]] already, then you probably should. Nevertheless, here's the basic relationship between entities and worlds. Worlds are containers which hold and process the group of entities which have been added to them. Entities can only be assigned to one world at a time, and this world will call all their callback functions, such as `update` and `draw`, at the appropriate time. For example, the entire chain for the `update` callback would be: `love.run` -> `love.update` -> `ammo.update` -> `World:update` -> `Entity:update`.
 
 Usually, you'll want to create a subclass for each distinct type of entity you'll need, overriding and adding functionality as needed. For example, you could have a `Player` class, an `Enemy` class (which may have subclasses for each enemy type), and a `Bullet` class.
 
@@ -10,13 +10,10 @@ Usually, you'll want to create a subclass for each distinct type of entity you'l
 A boolean dictating whether or not this entity should have its `update` callback called by the world.
 
 **layer**  
-The current layer on which this entity is being drawn. If the layer you set this to doesn't already exist in the world, it will be created with a default scale of 1. See `[[World]]` for more information.
-
-**name**  
-The unique name of this entity, which can be indexed in `[[World]].names`.
+The current layer on which this entity is being drawn. If the layer you set this to doesn't already exist in the world, it will be created with a default scale of 1. See [[World|Class: World]] for more information.
 
 **pos**  
-A `[[Vector]]` for the position of this entity. Note that this is local to the current parent (if any).
+A [[Vector|Class: Vector]] for the position of this entity. Note that this is local to the current parent (if any).
 
 **visible**  
 A boolean dictating whether or no this entity should have its `draw` callback called by the world.
