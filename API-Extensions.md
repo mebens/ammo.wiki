@@ -1,8 +1,8 @@
-Ammo adds and modifies a number of methods and properties in the libraries of both Lua and LÖVE. This page describes them.
+Ammo adds and modifies several methods and properties in the libraries of both Lua and LÖVE.
 
 ## math
 
-Thanks to [FlashPunk](http://flashpunk.net) for the mathematics in most of these functions.
+Most of these functions were ported from [FlashPunk](http://flashpunk.net).
 
 **angle(x1, y1, x2, y2)**  
 Returns the angle (in radians) between the two points.
@@ -42,7 +42,7 @@ Returns the length of the point from (0, 0).
 `y`: The Y coordinate.
 
 **lerp(a, b, t)**  
-Performs a liner interpolation between two values. For example, when `t` is 0, `a` will be returned, when `t` is 1, `b` will be returned, when `t` is 0.5, a value half-way between `a` and `b` will be returned, and so on.
+Performs a liner interpolation between two values.
 
 `a`: The first value.  
 `b`: The second value.  
@@ -68,7 +68,7 @@ Finds the sign of the value. Returns 1 if `x > 0`, -1 if `x < 0`, and 0 when `x 
 `x`: The value.
 
 **tau**  
-Equal to `math.pi * 2`. Very useful when dealing with radians. Some believe this to be the proper circle constant. More information at [tauday.com](http://tauday.com/).
+Equal to `math.pi * 2`. Very useful whenever operating in radians.
 
 ## love.graphics
 
@@ -100,7 +100,7 @@ end
 ```
 
 **height**  
-Stores the value from `love.graphics.getHeight`. This is set on initialisation, and updated when `love.graphics.setMode` is successfully called.
+Stores the value from `love.graphics.getHeight`. This is set on initialisation, and updated when `love.window.setMode`, `love.window.updateMode`, or `love.window.updateConstants` are called.
 
 **resetColor()**  
 Sets the colour back to whatever was stored by `storeColor`.
@@ -109,7 +109,7 @@ Sets the colour back to whatever was stored by `storeColor`.
 Stores the current colour for later use by `resetColor`.
 
 **width**  
-Stores the value from `love.graphics.getWidth`. This is set on initialisation, and updated when `love.graphics.setMode` is successfully called.
+Stores the value from `love.graphics.getWidth`. This is set on initialisation, and updated when `love.window.setMode`, `love.window.updateMode`, or `love.window.updateConstants` are called.
 
 ## love.mouse
 
@@ -132,7 +132,6 @@ The original `love.mouse.getY`, returning the mouse's Y position relative to the
 
 **switchToRaw()**  
 Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `raw` functions.
-
 
 ### `world`
 
