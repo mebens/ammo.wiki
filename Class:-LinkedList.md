@@ -1,4 +1,4 @@
-The LinkedList implements the doubly [linked list](http://en.wikipedia.org/wiki/Linked_list) data structure. It is used internally by [[World]] to store entities, but you may find it quite useful yourself.
+The LinkedList implements the doubly [linked list](http://en.wikipedia.org/wiki/Linked_list) data structure. It is used internally by [[World|Class: World]] to store entities, but you may find it quite useful yourself.
 
 Each element must be a table; to link them together `LinkedList` sets properties in them specifying the next and previous elements. By default these properties are named `_next` and `_prev`, but you can specify different names in the constructor, allowing for the same table to be added to multiple lists.
 

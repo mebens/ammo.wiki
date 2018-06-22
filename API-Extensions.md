@@ -113,11 +113,9 @@ Stores the value from `love.graphics.getWidth`. This is set on initialisation, a
 
 ## love.mouse
 
-Due to the presence of a camera, Ammo defines three sets of functions to get the mouse's position: `raw`, `world`, and `rotated`. The `raw` functions are the original functions defined by LÖVE, returning unaltered coordinates (as in, relative to the screen). The `world` functions return coordinates relative to the `world`; they take the camera's position and zoom into account. Finally, the `rotated` functions do the same thing as the `world` functions, except they also take the camera's angle into account.
+Due to the presence of a camera, Ammo defines two sets of functions to get the mouse's position: `raw` and `world`. The `raw` functions are the original functions defined by LÖVE, returning screen-space mouse coordinates. The `world` functions return coordinates relative to a camera; by default this is the current world's camera, but a different camera can be provided. There is also a set of `rotated` functions which point to the `world` functions for the sake of backwards compatibility. These will be removed in a future version.
 
-The `world` and `rotated` functions take an optional `camera` argument. By default these functions will use `ammo.world.camera` for their transformations, but you can make them use a different camera by giving this argument.
-
-`love.mouse.getX`, `getY`, and `getPosition` are set to the corresponding `world` functions by default. If you're going to rotate the camera at all, you should probably switch them to the `rotated` functions.
+`love.mouse.getX`, `getY`, and `getPosition` are set to their corresponding `world` functions by default with `love.mouse.switchToWorld`.
 
 ### `raw`
 
@@ -139,29 +137,32 @@ Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `raw` fun
 Returns the values of `love.mouse.getWorldX` and `love.mouse.getWorldY`.
 
 **getWorldX(camera)**  
-Returns the mouse's X position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
+Returns the mouse's X position in world coordinates relative to the camera. Takes into account camera position, zoom, and rotation.
 
 **getWorldY(camera)**  
-Returns the mouse's Y position relative to the world. Takes into account the camera's position and zoom. Doesn't take angle into due to performance concerns.
+Returns the mouse's Y position in world coordinates relative to the camera. Takes into account camera position, zoom, and rotation.
 
 **switchToWorld()**  
 Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `world` functions. This is executed by default.
 
 ### `rotated`
 
-**getRotatedPosition(camera)**  
-Returns the values of `love.mouse.getRotatedX` and `love.mouse.getRotatedY`.
-
-**getRotatedX(camera)**  
-Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ angle.
-
-**getRotatedY(camera)**  
-Returns the mouse's X position relative to the world. Takes into account the camera's position, zoom, _and_ angle.
-
-**switchToRotated()**  
-Sets `love.mouse.getX`, `getY`, and `getPosition` to the corresponding `rotated` functions.
+`getRotatedPosition(camera)`, `getRotatedX(camera)`, `getRotatedY(camera)`, `switchToRotated()` all point to the corresponding `world` functions. These will be removed in a later version.
 
 ## love.window
 
+**height**  
+Stores the value from `love.graphics.getHeight`. This is set on initialisation, and updated when `love.window.setMode`, `love.window.updateMode`, or `love.window.updateConstants` are called.
+
 **setMode(width, height, flags)**  
 Overridden to update `love.graphics.width` and `love.graphics.height`. Behaves in the same way as the original method.
+
+**updateConstants(width, height)**
+Updates the `width`/`height` constants in `love.graphics` and `love.window` to either their current value or the values specified by the optional `width` and `height` parameters.
+
+**updateMode(width, height, settings)**  
+Overridden to update `love.graphics.width` and `love.graphics.height`. Behaves in the same way as the original method.
+
+**width**  
+Stores the value from `love.graphics.getWidth`. This is set on initialisation, and updated when `love.window.setMode`, `love.window.updateMode`, or `love.window.updateConstants` are called.
+
