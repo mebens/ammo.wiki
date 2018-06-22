@@ -12,7 +12,7 @@ A table with which extensions can indicate they are loaded. For example, [ammo-p
 The package path specifying where Ammo is located, relative to your game's path. This is used internally to load the other files in the library.
 
 **world**  
-The currently active game world, which must be an instance of `[[World]]`. If this is set to `nil`, it will default to `ammo.default`. When you set this, the world (and thus the actual value of `ammo.world`) isn't actually changed until the next frame.
+The currently active game world, which must be an instance of [[World|Class: World]]. If this is set to `nil`, it will default to `ammo.default`. When you set this, the world (and thus the actual value of `ammo.world`) isn't actually changed until the next frame.
 
 ## Methods
 
