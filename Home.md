@@ -1,12 +1,10 @@
-**This wiki is currently for version 1.1.0. It should be updated to 1.2.0 soon.**
+**Most of this wiki is currently for version 1.1.0. It should be updated to 1.2.1 soon.**
 
 -----
 
-Ammo is a library for the [LÖVE](http://love2d.org) (or, Love2D) game engine. It's purpose is to provide a simple, flexible organisational structure for your games. The core library itself is pretty lightweight, but can be extended easily (see below for a list of extensions available). Ammo was inspired heavily by the awesome [FlashPunk](http://flashpunk.net) engine.
+Ammo is a library for the [LÖVE](http://love2d.org) (or, Love2D) game engine. It's purpose is to provide a simple, flexible organisational structure for your games. The core library itself is lightweight, but can be extended easily.
 
-In case you're wondering, the name "Ammo" is derived from the Latin word "amo", which means "to love, like, be fond of, cherish." Most libraries for LÖVE have their names somewhat related to the term or concept of love, so I decided I'd combine the Latin word with "ammunition".
-
-**Current Version: 1.2.0**
+**Current Version: 1.2.1**
 
 ## Pages
 
@@ -15,13 +13,13 @@ In case you're wondering, the name "Ammo" is derived from the Latin word "amo", 
 
 ## Reference
 
-* [[ammo]] - The main module.
-* [[World]] - An organisational class to hold and process entities.
-* [[Entity]] - The core unit of which games are made.
-* [[Camera]] - A class that embodies a camera.
-* [[Sound]] - A class that makes it easier to manage sounds.
-* [[Vector]] - A data structure for 2D vectors.
-* [[LinkedList]] - A linked list data structure. Used internally.
+* [[ammo|Module: ammo]] - The main module.
+* [[World|Class: World]] - An organisational class to hold and process entities.
+* [[Entity|Class: Entity]] - The core unit of which games are made.
+* [[Camera|Class: Camera]] - A class that embodies a camera.
+* [[Sound|Class: Sound]] - A class that makes it easier to manage sounds.
+* [[Vector|Class: Vector]] - A data structure for 2D vectors.
+* [[LinkedList|Class: LinkedList]] - A linked list data structure. Used internally.
 * [[API Extensions]] - Lists the changes made to the APIs of Lua and LÖVE.
 * [[Files]] - Gives information about each file and what it does.
 
@@ -35,16 +33,6 @@ There's a number of extension modules which can be independently hooked into Amm
 * [tweens](https://github.com/BlackBulletIV/ammo-tweens): A tweening library.
 * [assets](https://github.com/BlackBulletIV/ammo-assets): A simple asset management library.
 
-## External Libraries
+## Included Libraries
 
-The only external library required is [MiddleClass](https://github.com/kikito/middleclass), version 2.0. If you've cloned Ammo's Git repository, you can automatically download MiddleClass into the `lib/middleclass` folder:
-
-``` bash
-git submodule update --init
-```
-
-Other than MiddleClass and the extensions above, here's a few other external libraries you may want to use:
-
-* [strong](https://github.com/BlackBulletIV/strong): A string-enhancing library.
-* [inspect.lua](https://github.com/kikito/inspect.lua): Converts a table into a human-readable string. Useful for debugging.
-* [carpenter](https://github.com/BlackBulletIV/carpenter): A table-enhancing library. A work in progress at present.
+The only library required (and included) is [Middleclass](https://github.com/kikito/middleclass). The Middleclass main file and licence are included in the `lib` folder.
