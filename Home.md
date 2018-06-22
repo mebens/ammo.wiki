@@ -1,4 +1,4 @@
-**Most of this wiki is currently for version 1.1.0. It should be updated to 1.2.1 soon.**
+**Most of this wiki is up-to-date, with the exception that the extension modules aren't really documented.**
 
 -----
 
