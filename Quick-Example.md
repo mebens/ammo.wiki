@@ -25,13 +25,13 @@ function love.load()
 end
 ```
 
-We don't have to do anything other than instantiate and set the world. `GameWorld` is a subclass of `[[World|Class: World]]`, and `Player` is a subclass of `[[Entity|Class: Entity]]`, both of which we'll get to in a moment.
+We don't have to do anything other than instantiate and set the world. `GameWorld` is a subclass of [[World|Class: World]], and `Player` is a subclass of [[Entity|Class: Entity]], both of which we'll get to in a moment.
 
 Ammo automatically sets `love.update` and `love.draw` to `ammo.update` and `ammo.draw`, so we don't have to worry about those.
 
 ## The World
 
-Now we need to create our subclass of `[[World|Class: World]]`. Since this is a very simple example, we only need one, but in more complex games you'll probably need many types of worlds.
+Now we need to create our subclass of [[World|Class: World]]. Since this is a very simple example, we only need one, but in more complex games you'll probably need many types of worlds.
 
 ``` lua
 GameWorld = class("GameWorld", World)
