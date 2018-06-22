@@ -1,8 +1,8 @@
-`World` is an organisational container for entities (generally of type `[[Entity|Class: Entity]]`), and is the most important class in Ammo. It holds, organises and processes the batch of entities assigned to it. There can only be one active world at a time, so each one is separate from another.
+`World` is an organisational container for entities (generally of type [[Entity|Class: Entity]]), and is the most important class in Ammo. It holds, organises and processes the batch of entities assigned to it. There can only be one active world at a time, so each one is separate from another.
 
 You can use worlds to organise entities however you like, but they're most commonly used to separate distinct sections of a game. For example, you have one for the menu, and one for the actual game. Or, you might have one for each area or level in the game.
 
-Most often, when you want a new type of world, you'll want to make a subclass of `World`, overriding and adding functionality as needed. You can then create an instance of it and assign it to `ammo.world` to make it the active world.
+Most often, when you want a new type of world, you'll want to make a subclass of `World`, overriding and adding functionality as needed. You can then create an instance of it and assign it to `ammo.world to make it the active world.
 
 Note that entities are not the only thing a world can contain. In reality, it can contain any table, which can support different functionality of the world as it chooses. For example, to make a table updatable all you need is an `update` method and a `active` property set to `true`. A good example of this is the `Delay` class from the `tweens` module. Therefore, when I refer to "entities," I'm also referring to all valid tables you can add to the world.
 
@@ -20,7 +20,7 @@ You can create layers in a couple of ways, one is to use `World:addLayer` or `Wo
 A boolean dictating whether or not this world should update.
 
 **all**  
-All the entities this world is updating. Don't access this more than necessary, as it entails a call to `[[LinkedList]]:getAll`.
+All the entities this world is updating. Don't access this more than necessary, as it entails a call to `LinkedList:getAll`.
 
 **camera**  
 The world's current camera. If set to `nil`, a blank camera will be created (via `Camera:new()`); this is the default setting.
@@ -66,7 +66,7 @@ self:addLayer{index = 16, scale = 2, post = func4}
 The draw callback called by `ammo.draw`. This loops through all the layers calling `draw` on everything visible. If you override this, you must call it using `World.draw(self)`.
 
 **iterate()**  
-Returns the iterator for the `[[LinkedList|Class: LinkedList]]` that contains all the entities in the world (by calling `LinkedList:iterate`).
+Returns the iterator for the [[LinkedList|Class: LinkedList]] that contains all the entities in the world (by calling `LinkedList:iterate`).
 
 **remove(...)**  
 Marks one or more entities for removal from the world, if of course they already belong to this world. They will be removed at the end of the frame.
