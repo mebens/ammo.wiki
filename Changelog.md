@@ -1,3 +1,34 @@
+### 1.3 (unreleased)
+
+* 1.3.0 (TBD)
+    * New audio module
+    * Added new Sound class as part of Audio module.
+    * Added SoundPool class as descendant of Sound.
+    * assets.loadSfx rewritten to work with Sound, SoundPool, or Source if necessary.
+    * assets.loadMusic rewritten to work with Sound or Source.
+    * assets.loadShader rewritten to accept both pixel and vertex shader files.
+    * assets.getPath now camelcases file names.
+    * assets.removeExtension removed.
+    * assets module correctly defines ammo.ext.assets.
+    * input and assets modules moved out of their folders, as they're only single files.
+    * input and assets modules return the module rather than defining global. These are globalised by modules.lua.
+    * input module no longer defines key, mouse, and wheel globals.
+    * ---
+    * Added table.acopy, math.cross, and math.rotate to extensions.lua.
+    * Renamed math.distance to math.dist.
+    * Renamed math.length to math.len.
+    * Moved window constant functionality to core/window.lua out of extensions.lua.
+    * Moved extensions.lua out of core folder. Thus, extensions.lua no longer required by core/init.lua; required now by main init.lua.
+    * Camera binding functions and tweens/ease.lua modified to no longer require extensions.lua.
+    * ---
+    * Added length operator to LinkedList.
+    * Added LinkedList:safeIterate for delete-safe iteration.
+    * World update its lists at the beginning of frame rather than end.
+    * Fixed World assignment `_additionQueued` to itself rather than the entity to be added.
+    * Fixed Camera.world not being correctly set.
+    * Removed left over code from Entity naming.
+    * Removed Vector class. Replaced it uses with separate x/y parameters.
+
 ### 1.2
 
 * 1.2.1 (2018-06-22)
