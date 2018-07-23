@@ -1,6 +1,7 @@
 ### 1.3 (unreleased)
 
 * 1.3.0 (TBD)
+    * Added an updated and improved debug module.
     * New audio module
     * Added new Sound class as part of Audio module.
     * Added SoundPool class as descendant of Sound.
